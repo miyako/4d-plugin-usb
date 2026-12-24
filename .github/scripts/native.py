@@ -28,7 +28,8 @@ DIRECTORIES = (
 
 def generated(path):
     return (path in set(map(str, FILES))
-            or re.fullmatch(r"build/XCBuildData/(?:build\.db(?:-wal|-shm)?|"
+            or re.fullmatch(r"(?:build|\.4dbase/Plugins)/XCBuildData/"
+                            r"(?:build\.db(?:-wal|-shm)?|"
                             r"[0-9a-f]{32}\.xcbuilddata/.+)", path) is not None
             or any(path.startswith(str(directory) + "/") for directory in DIRECTORIES))
 

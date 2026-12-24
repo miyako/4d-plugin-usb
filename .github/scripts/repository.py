@@ -90,7 +90,10 @@ def verify_checkout(sha, *, generated=lambda path: False, assets=(), final=False
         except OSError as error:
             raise ValueError(f"Working source/config missing or unreadable: {path}") from error
     untracked = filter(None, run("git", "ls-files", "--others", "-z", "--").split("\0"))
-    if any(not (final and (generated(path) or path in assets)) for path in untracked):
-        raise ValueError("Untracked source/config or unexpected output in checkout")
+    unexpected = [path for path in untracked
+                  if not (final and (generated(path) or path in assets))]
+    if unexpected:
+        raise ValueError("Untracked source/config or unexpected output in checkout: "
+                         + ", ".join(unexpected))
     if not final and run("git", "status", "--porcelain", "--untracked-files=all"):
         raise ValueError("Preflight requires a completely clean source checkout")
