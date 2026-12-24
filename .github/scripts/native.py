@@ -23,6 +23,7 @@ DIRECTORIES = (
     Path("build/Default/LIBUSB.build"),
     BASE / "LIBUSB.build",
     BASE / "Default/LIBUSB.build",
+    BASE / "SharedPrecompiledHeaders",
 )
 
 

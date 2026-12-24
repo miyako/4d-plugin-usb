@@ -21,6 +21,7 @@ class GeneratedOutputTests(unittest.TestCase):
             "build/Default/LIBUSB.build/build.db",
             "LIBUSB.4dbase/Plugins/LIBUSB.build/Objects/file.o",
             "LIBUSB.4dbase/Plugins/Default/LIBUSB.build/Objects/file.o",
+            "LIBUSB.4dbase/Plugins/SharedPrecompiledHeaders/SharedPrecompiledHeaders/123/4D Plugin_Prefix.pch.gch",
         )
         for path in expected:
             with self.subTest(path=path):
@@ -41,6 +42,7 @@ class GeneratedOutputTests(unittest.TestCase):
             ".4dbase/Plugins/XCBuildData/evil.xcbuilddata/build-request.json",
             ".4dbase/Plugins/XCBuildData-evil/build.db",
             "build/LIBUSB.build-evil/injected.cpp",
+            "LIBUSB.4dbase/Plugins/SharedPrecompiledHeaders-evil/injected.pch",
             "LIBUSB.4dbase/Plugins/LIBUSB.bundle/Contents/_CodeSignature-evil/file",
             "LIBUSB.4dbase/Plugins/LIBUSB.bundle/Contents/Info.plist.backup",
             *map(str, source.SOURCE_PATHS),
